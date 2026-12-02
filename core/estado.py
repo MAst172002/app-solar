@@ -104,6 +104,18 @@ def datos_defecto() -> dict:
         "cuota_indexada": False,
         "residual_pct": 0.10,         # valor de la opción de compra (% del CAPEX)
         "tasa_cliente": 0.12,         # tasa de descuento del cliente (costo de oportunidad)
+        # Empresa
+        "deuda_pct": 0.60,            # % del CAPEX financiado con deuda bancaria
+        "deuda_tasa": 0.15,           # tasa efectiva anual de la deuda ⚠️ verificar
+        "deuda_plazo": 7,
+        "ke": 0.20,                   # rentabilidad exigida al capital propio
+        "ley1715_deduccion": True,    # deducción del 50 % de la inversión en renta
+        "ley1715_dep_acelerada": True,
+        "vida_depreciacion": 10,
+        "beneficios_inmediatos": True,  # la empresa tiene otras rentas para usar los beneficios
+        "cobranza_pct": 0.03,         # costo de cobranza y administración (% de ingresos)
+        "impago_pct": 0.02,           # % de ingresos que no se recaudan
+        "incluir_venta_residual": True,
     }
 
 

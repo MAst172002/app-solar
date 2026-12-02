@@ -7,7 +7,8 @@ App interna para evaluar la viabilidad técnica y financiera de sistemas solares
 - ✅ **Fase 2:** radiación solar (PVGIS / NASA POWER a partir de la dirección) y ventana de equipos con CAPEX.
 - ✅ **Fase 3:** simulación de generación (pvlib), tablas 7×24 de generación/consumo/autoconsumo/excedentes/importación, liquidación CREG 174 y análisis de sobredimensionamiento.
 - ✅ **Fase 4:** perspectiva del cliente: red vs. PPA vs. cuota fija, amortización, opción de compra y tarifa PPA de equilibrio.
-- 🚧 **Fases 5 y 6:** perspectiva de la empresa y exportación.
+- ✅ **Fase 5:** perspectiva de la empresa: flujo de caja, VPN, TIR (proyecto e inversionista), payback, LCOE, DSCR, Ley 1715, sensibilidad, escenarios y tarifas mínimas.
+- 🚧 **Fase 6:** resumen ejecutivo y exportación a Excel/PDF.
 
 ## Enlace
 https://viabilidad-solar-cali.streamlit.app
