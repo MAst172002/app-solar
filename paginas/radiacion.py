@@ -1,6 +1,7 @@
 """Página 3: ubicación del predio y radiación solar (12 meses x 24 horas)."""
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import plotly.express as px
@@ -92,7 +93,7 @@ if consultar:
             ghi, temp, meta = _descargar(d["fuente_rad"], round(d["lat"], 4), round(d["lon"], 4), tuple(anios))
         if d["fuente_rad"] == "NASA POWER":
             temp = rad.corregir_altitud(temp, meta.get("elevacion_fuente"), d["altitud"])
-        ss.radiacion = {"fuente": d["fuente_rad"], "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        ss.radiacion = {"fuente": d["fuente_rad"], "fecha": datetime.now(ZoneInfo("America/Bogota")).strftime("%Y-%m-%d %H:%M"),
                         "lat": d["lat"], "lon": d["lon"], "anios": anios,
                         "elevacion_fuente": meta.get("elevacion_fuente"), "ghi": ghi, "temp": temp}
         st.success("Datos descargados.")
@@ -123,10 +124,10 @@ hsp = rad.hsp_mensual(ghi)
 st.divider()
 st.subheader("Resultados")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("HSP promedio", f"{num(hsp.mean(), 2)} h/día", help="Horas sol pico = kWh/m² por día")
-c2.metric("Irradiación anual", f"{num(rad.irradiacion_anual(ghi))} kWh/m²")
-c3.metric("Mejor / peor mes", f"{hsp.idxmax()} / {hsp.idxmin()}")
-c4.metric("Temperatura media diurna", f"{num(temp.iloc[:, 9:16].values.mean(), 1)} °C")
+c1.metric("HSP (h/día)", num(hsp.mean(), 2), help="Horas sol pico promedio = kWh/m² por día")
+c2.metric("kWh/m² al año", num(rad.irradiacion_anual(ghi)), help="Irradiación anual horizontal")
+c3.metric("Mejor / peor mes", f"{hsp.idxmax()}/{hsp.idxmin()}")
+c4.metric("°C de día", num(temp.iloc[:, 9:16].values.mean(), 1), help="Temperatura media entre 9:00 y 16:00")
 
 tab1, tab2, tab3 = st.tabs(["Matriz de radiación", "HSP por mes", "Temperatura"])
 with tab1:
