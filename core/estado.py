@@ -55,7 +55,7 @@ def datos_defecto() -> dict:
         "panel_degr_1": 0.02,
         "panel_degr_anual": 0.0055,
         "panel_usd_wp": 0.25,
-        "n_paneles": 6,
+        "n_paneles": 3,
         "inclinacion": 10.0,
         "azimut": 180.0,
         # Pérdidas
@@ -65,9 +65,9 @@ def datos_defecto() -> dict:
         "perd_sombras": 0.0,
         "perd_disponibilidad": 0.01,
         # Inversor
-        "inv_kw": 3.0,
+        "inv_kw": 1.5,
         "inv_eficiencia": 0.97,
-        "inv_usd": 600.0,
+        "inv_usd": 400.0,
         "inv_anio_reemplazo": 12,
         # Sistema y batería
         "tipo_sistema": "On-grid sin batería",
@@ -90,6 +90,10 @@ def datos_defecto() -> dict:
         "iva_equipos": 0.0,           # 0 % = exclusión de IVA por Ley 1715
         "om_cop_kwp": 60_000.0,       # O&M anual
         "seguro": 0.005,              # % del CAPEX al año
+        # Excedentes CREG 174 ⚠️ verificar
+        "comercializacion": 95.0,     # componente C del CU (COP/kWh)
+        "precio_bolsa": 300.0,        # precio de bolsa promedio (COP/kWh)
+        "pct_excedentes_empresa": 0.0,  # % del valor de los excedentes que captura la empresa
     }
 
 
