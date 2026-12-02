@@ -46,7 +46,7 @@ with st.sidebar:
         except Exception as e:  # archivo dañado o de otra app
             st.error(f"No se pudo abrir el archivo: {e}")
     if st.button("Nuevo proyecto", width="stretch"):
-        for k in ["datos", "matriz_base", "cargas"]:
+        for k in ["datos", "matriz_base", "cargas", "radiacion"]:
             st.session_state.pop(k, None)
         estado.limpiar_widgets()
         st.rerun()

@@ -8,7 +8,7 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
-from core import consumo, tarifas
+from core import consumo, radiacion, tarifas
 
 VERSION_ARCHIVO = 1
 
@@ -41,6 +41,55 @@ def datos_defecto() -> dict:
         # Consumo
         "consumo_objetivo": float(consumo.CONSUMO_POR_ESTRATO[estrato]),
         "estacionalidad": list(consumo.ESTACIONALIDAD_DEFECTO),
+        # Ubicación
+        "lat": radiacion.CALI["lat"],
+        "lon": radiacion.CALI["lon"],
+        "altitud": radiacion.CALI["altitud"],
+        "fuente_rad": "PVGIS",
+        # Paneles ⚠️ precios de referencia, verificar con proveedor
+        "panel_marca": "Genérico monocristalino",
+        "panel_wp": 550.0,
+        "panel_eficiencia": 0.213,
+        "panel_coef_temp": -0.0035,   # por °C
+        "panel_noct": 45.0,           # °C
+        "panel_degr_1": 0.02,
+        "panel_degr_anual": 0.0055,
+        "panel_usd_wp": 0.25,
+        "n_paneles": 6,
+        "inclinacion": 10.0,
+        "azimut": 180.0,
+        # Pérdidas
+        "perd_suciedad": 0.02,
+        "perd_cableado": 0.02,
+        "perd_mismatch": 0.02,
+        "perd_sombras": 0.0,
+        "perd_disponibilidad": 0.01,
+        # Inversor
+        "inv_kw": 3.0,
+        "inv_eficiencia": 0.97,
+        "inv_usd": 600.0,
+        "inv_anio_reemplazo": 12,
+        # Sistema y batería
+        "tipo_sistema": "On-grid sin batería",
+        "bat_kwh": 5.0,
+        "bat_dod": 0.90,
+        "bat_eficiencia": 0.92,
+        "bat_cargas_criticas_kw": 0.5,
+        "bat_autonomia_h": 4.0,
+        "bat_usd_kwh": 300.0,
+        "bat_anio_reemplazo": 10,
+        "bat_pct_autoconsumo": 0.0,
+        "inv_hibrido_usd_extra": 500.0,
+        # Otros costos (COP) ⚠️ verificar
+        "estructura_cop_kwp": 250_000.0,
+        "bos_cop_kwp": 300_000.0,
+        "medidor_cop": 600_000.0,
+        "mano_obra_cop_kwp": 400_000.0,
+        "ingenieria_cop": 1_500_000.0,
+        "imprevistos": 0.05,
+        "iva_equipos": 0.0,           # 0 % = exclusión de IVA por Ley 1715
+        "om_cop_kwp": 60_000.0,       # O&M anual
+        "seguro": 0.005,              # % del CAPEX al año
     }
 
 
@@ -55,6 +104,16 @@ def iniciar() -> None:
         ss.cargas = consumo.cargas_defecto()
     if "version_editor" not in ss:
         ss.version_editor = 0
+    if "radiacion" not in ss:
+        ss.radiacion = radiacion_respaldo()
+
+
+def radiacion_respaldo() -> dict:
+    """Datos de radiación por defecto (perfil típico de Cali) hasta consultar una API."""
+    ghi, temp = radiacion.perfil_respaldo()
+    return {"fuente": "Perfil típico Cali (respaldo)", "fecha": None,
+            "lat": radiacion.CALI["lat"], "lon": radiacion.CALI["lon"],
+            "anios": [], "elevacion_fuente": None, "ghi": ghi, "temp": temp}
 
 
 def matriz_total() -> pd.DataFrame:
@@ -106,6 +165,9 @@ def exportar_json() -> str:
         "datos": ss.datos,
         "matriz_base": ss.matriz_base.values.tolist(),
         "cargas": ss.cargas.to_dict(orient="records"),
+        "radiacion": {**{k: v for k, v in ss.radiacion.items() if k not in ("ghi", "temp")},
+                      "ghi": ss.radiacion["ghi"].values.tolist(),
+                      "temp": ss.radiacion["temp"].values.tolist()},
     }
     return json.dumps(paquete, ensure_ascii=False, indent=2)
 
@@ -120,4 +182,12 @@ def importar_json(texto: str) -> None:
                                   index=consumo.DIAS, columns=consumo.HORAS)
     ss.cargas = pd.DataFrame(paquete.get("cargas", [])) if paquete.get("cargas") \
         else consumo.cargas_defecto()
+    rad = paquete.get("radiacion")
+    if rad:
+        ghi_ref, _ = radiacion.perfil_respaldo()
+        rad["ghi"] = pd.DataFrame(rad["ghi"], index=ghi_ref.index, columns=ghi_ref.columns)
+        rad["temp"] = pd.DataFrame(rad["temp"], index=ghi_ref.index, columns=ghi_ref.columns)
+        ss.radiacion = rad
+    else:
+        ss.radiacion = radiacion_respaldo()
     limpiar_widgets()

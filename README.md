@@ -4,7 +4,11 @@ App interna para evaluar la viabilidad técnica y financiera de sistemas solares
 
 ## Estado
 - ✅ **Fase 1:** menú lateral, página de proyecto y supuestos, matriz de consumo de 7 días × 24 horas, y opción para guardar y abrir proyectos.
-- 🚧 **Fases 2 a 6:** radiación, equipos, generación, financiero y exportación.
+- ✅ **Fase 2:** radiación solar (PVGIS / NASA POWER a partir de la dirección) y ventana de equipos con CAPEX.
+- 🚧 **Fases 3 a 6:** generación, financiero y exportación.
+
+## Enlace
+https://viabilidad-solar-cali.streamlit.app
 
 ## Correrla en tu computador (opcional)
 ```bash
