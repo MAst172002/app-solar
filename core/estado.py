@@ -124,6 +124,9 @@ def iniciar() -> None:
     ss = st.session_state
     if "datos" not in ss:
         ss.datos = datos_defecto()
+    else:  # sesiones abiertas antes de una actualización: agrega los supuestos nuevos
+        for k, v in datos_defecto().items():
+            ss.datos.setdefault(k, v)
     if "matriz_base" not in ss:
         ss.matriz_base = consumo.perfil_base(ss.datos["consumo_objetivo"])
     if "cargas" not in ss:
