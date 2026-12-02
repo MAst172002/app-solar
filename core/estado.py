@@ -94,6 +94,16 @@ def datos_defecto() -> dict:
         "comercializacion": 95.0,     # componente C del CU (COP/kWh)
         "precio_bolsa": 300.0,        # precio de bolsa promedio (COP/kWh)
         "pct_excedentes_empresa": 0.0,  # % del valor de los excedentes que captura la empresa
+        # Modelos de negocio
+        "ppa_modo": "Solo energía autoconsumida",
+        "ppa_tipo_tarifa": "Descuento sobre la tarifa de red",
+        "ppa_descuento": 0.15,
+        "ppa_tarifa_fija": 750.0,     # COP/kWh año 1, indexada al IPC
+        "cuota_tasa_ea": 0.18,        # tasa efectiva anual implícita en la cuota
+        "cuota_margen": 0.0,          # margen sobre el CAPEX en el monto financiado
+        "cuota_indexada": False,
+        "residual_pct": 0.10,         # valor de la opción de compra (% del CAPEX)
+        "tasa_cliente": 0.12,         # tasa de descuento del cliente (costo de oportunidad)
     }
 
 
